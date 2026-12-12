@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(String(e)));
+  const reqs = []; p.on('request', r => { if (!r.url().startsWith('file:')) reqs.push(r.url()); });
+  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  let ok = true; const chk = (n, c) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) ok = false; };
+  chk('badge shown', (await p.textContent('.badge')).includes('参考目安（2026年12月時点）'));
+  chk('T01 exempt household', (await p.textContent('#result')).includes('該当'));
+  await p.fill('#salary', '1191000');
+  chk('T02 kinto 5,000 shown', (await p.textContent('#result')).includes('6,000円'));
+  await p.reload();
+  chk('localStorage restore', (await p.inputValue('#salary')) === '1191000');
+  await p.click('#reset'); chk('reset', (await p.inputValue('#salary')) === '1190000');
+  await p.click('#copy'); chk('copy label', (await p.textContent('#copy')).includes('コピー'));
+  const sw = await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  chk('no horizontal scroll @390px', sw);
+  chk('no external requests', reqs.length === 0);
+  chk('console errors = 0', errs.length === 0); if (errs.length) console.log(errs);
+  await b.close(); process.exit(ok ? 0 : 1);
+})();

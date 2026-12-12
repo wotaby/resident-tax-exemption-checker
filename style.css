@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Hiragino Sans",sans-serif;background:#f6f8fa;color:#1b2430}
+main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:1.25rem;margin:.2em 0}
+.badge{display:inline-block;background:#1f3a5f;color:#fff;border-radius:999px;padding:0 .7em;font-size:.8rem}
+fieldset,details{background:#fff;border:1px solid #d5dbe3;border-radius:8px;margin:12px 0;padding:8px 12px}
+label{display:block;margin:8px 0;font-size:.9rem}input,select{display:block;width:100%;padding:8px;font-size:1rem;border:1px solid #b9c2cf;border-radius:6px;max-width:100%}
+label.chk{display:flex;gap:8px;align-items:center}label.chk input{width:auto}
+.row{display:flex;gap:8px}button{flex:1;padding:10px;font-size:1rem;border-radius:6px;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f}
+#copy{background:#1f3a5f;color:#fff}
+#result{background:#fff;border:1px solid #d5dbe3;border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.v{font-weight:700;font-size:1.1rem}.ok{color:#1b7a3d}.ng{color:#b3261e}.warn{background:#fff4d6;border-radius:6px;padding:6px 8px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td{border-bottom:1px solid #e3e8ee;padding:4px 2px}td:last-child{text-align:right}
+svg{width:100%;height:auto;background:#fff;border:1px solid #d5dbe3;border-radius:8px}.small{font-size:.8rem;color:#52606d}
